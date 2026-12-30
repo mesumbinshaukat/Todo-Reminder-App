@@ -33,6 +33,15 @@ Running log of work sessions. Newest first. Every session must add an entry — 
 - UX fixes: PIN error auto-clears after 2s; biometric button/auto-prompt only when device supports it AND the setting is enabled.
 - Verified rendered DOM on web: greeting, progress, Today/Tomorrow/Inbox grouping, priorities, reminder lines, tags all present with demo data.
 
+### EAS build fix (same session, later)
+
+- First `eas build -p android --profile production` failed in Prebuild. Root causes found by running `npx expo prebuild` locally:
+  1. `app.json` datetimepicker plugin passed a plain `"#F08A5D"` string — the plugin requires `{light, dark}` themed color objects and threw "A light color value was not provided". Also `timePicker` only supports `background`, `headerBackground`, `numbersBackgroundColor`, `numbersInnerTextColor`, `numbersSelectorColor`, `numbersTextColor`.
+  2. Manually-added `android.permission.*` entries in `android.permissions` used the full prefix — Expo prepends `android.permission.` itself, and `expo-audio`'s plugin already injects RECORD_AUDIO/MODIFY_AUDIO_SETTINGS/FOREGROUND_SERVICE*. Removed them.
+  3. Removed local `android.versionCode` (EAS remote version source manages it; auto-increment is on).
+  4. Installed `expo-system-ui` so `userInterfaceStyle: "dark"` applies to system bars without warning.
+- Verified locally: `npx expo prebuild -p android` completes clean; `res/raw/` contains all 4 notification WAVs; manifest has POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM, RECORD_AUDIO, FOREGROUND_SERVICE*. Committed as `78a8357`, pushed, rebuild kicked off.
+
 ### Known limitations
 - Android notification-channel sounds must be bundled at build time — custom-picked audio files cannot replace the system alert sound while the app is closed; they play via expo-av in the foreground. Documented in-app and in DEPLOYMENT.md.
 - Repeating tasks reopen automatically on next app foreground after their occurrence passes (no background execution without a dev-client/native module).
