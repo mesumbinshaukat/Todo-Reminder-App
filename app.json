@@ -13,7 +13,6 @@
     },
     "android": {
       "package": "com.mesumbin.remindo",
-      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#141311",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -40,7 +39,15 @@
         {
           "android": {
             "datePicker": {
-              "colorAccent": "#F08A5D"
+              "colorAccent": { "light": "#F08A5D", "dark": "#F08A5D" }
+            },
+            "timePicker": {
+              "background": { "light": "#151517", "dark": "#151517" },
+              "headerBackground": { "light": "#1D1D21", "dark": "#1D1D21" },
+              "numbersBackgroundColor": { "light": "#1D1D21", "dark": "#1D1D21" },
+              "numbersInnerTextColor": { "light": "#F4EFE9", "dark": "#F4EFE9" },
+              "numbersTextColor": { "light": "#F4EFE9", "dark": "#F4EFE9" },
+              "numbersSelectorColor": { "light": "#F08A5D", "dark": "#F08A5D" }
             }
           }
         }
@@ -63,7 +70,7 @@
     ],
     "extra": {
       "eas": {
-        "projectId": ""
+        "projectId": "a063110b-c93c-49e0-a986-57ae747e8392"
       }
     }
   }
