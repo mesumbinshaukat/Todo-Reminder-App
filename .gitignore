@@ -44,3 +44,7 @@ yarn-error.*
 play-store-key.json
 *.keystore
 *.jks
+
+# Build artifacts
+*.aab
+*.apk
